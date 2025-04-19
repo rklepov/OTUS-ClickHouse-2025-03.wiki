@@ -1,4 +1,10 @@
-### Дополнительное задание
+## Примеры использования _ClickHouse_ в компаниях на рынке
+Примеры взяты со страницы [ClickHouse Adopters](https://clickhouse.com/docs/about-us/adopters).
+
+
+
+
+## Дополнительное задание
 **Q:** _К каким классам систем относится ClickHouse?_<br/>
 **A:** _ClickHouse_ относится к [OLAP](https://double.cloud/blog/posts/2022/09/what-is-clickhouse-why-column-oriented-dbms-are-important/) СУБД
 
