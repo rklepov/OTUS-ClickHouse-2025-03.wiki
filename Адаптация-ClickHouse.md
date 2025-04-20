@@ -1,24 +1,37 @@
 ## Примеры использования _ClickHouse_ в компаниях на рынке
 
-Примеры взяты со страницы [ClickHouse Adopters](https://clickhouse.com/docs/about-us/adopters).
+Примеры взяты со страниц [ClickHouse Adopters](https://clickhouse.com/docs/about-us/adopters) и [ClickHouse Blog](https://clickhouse.com/blog).
 
 ### 1. **Deutsche Bank** ([Meetup Video, December 2022](https://www.youtube.com/watch?v=O3GJ6jag3Hc&list=PL0Z2YDlm0b3iNDUzpY1S3L_iV4nARda_U&index=11))
 
 _Clickhouse_ используется с 2017г. Хранятся десятки разнородных датасетов c финансовыми данными (сделки, котировки, рыночные данные и т.п.). Объем данных исчисляется сотнями терабайт.
 
-#### Особенности
-
-##### Кастомнная система контроля доступа
+#### Кастомнная система контроля доступа
 
 Значительная часть данных является чувствительной (_sensitive_). Базовых средств безопасности _Clickhouse_ оказалось недостаточно. Все запросы проходят через _proxy_, который динамически изменяет фильтр запроса в соответствии с уровнем доступа пользователя, выполняющего запрос.
 
-##### Географически распределённый кластер _Clickhouse_
+#### Географически распределённый кластер _Clickhouse_
 
 В связи с законодательством разных стран о _data locality_ прходится учитывать локацию как пользователя, так и запрашваемых данных, и прозрачным для пользователя образом динамически модифицировать запрос, чтобы ограничивать доступ к данным.
 
-## 2. **Skool** community platform ([SoCal Meetup slides, August 2024](https://github.com/user-attachments/files/17081161/ClickHouse.Meetup.pptx))
+### 2. **Longbridge Technology**, a fintech company ([ClickHouse blog, March 2025](https://clickhouse.com/blog/longbridge-technology-simplifies-their-architecture-and-achieves-10x-performance-boost-with-clickhouse))
 
-_ClickHouse_ используется как платформа для анализа поведения пользователей, анализа результатов экспериментов с новыми функциями системы ([GrowthBook](https://docs.growthbook.io/warehouses/clickhouse)), а также наблюдения за состоянием системы ([Grafana](https://clickhouse.com/docs/integrations/grafana)). Более 100M новых записей в день. Мигрировали аналитическую платформу с _PostgeSQL_ на _ClickHouse_ (транзакционные данные по-прежнему в _PostgeSQL_). Удалось cниизить среднее время аналитических запросов с минут (_PostgeSQL_) до секунд (_ClickHouse_).
+Платформа обеспечивает _real-time_ доступ к рыночным данным по разным типам финансовых активов. Новые данные появляются с частотой порядка нескольких миллионов записей в секунду. Требуются эффективные запросы исторических данных с агрегациями разного вида.
+
+#### Внедрение
+
+Мигрировали с оригинальной сложной архитектуры (_PostgeSQL_ + _Redis_ + _DynamoDB_) на _ClickHouse_. Система развёрнута на облачном решении [Alibaba cloud](https://www.alibabacloud.com/) (сама компания работает в Сингапуре и Гонконгне). Интерфейс к [s3](https://clickhouse.com/docs/sql-reference/table-functions/s3) позволил провести прозрачную миграцию данных.
+
+#### Архитектура
+
+* Унифицированное хранилище для рыночных данных из разных источников.
+* Для _intra-day_ данных изспользуетя гибридное решение _Redis + ClickHouse_.
+* Коэффициент компресии данных увеличился до 5 раз, таким образом позволив сократить затраты на дисковое пространство в облаке.
+* Существенно сократилась сложность зарпосов: ранее надо было запрашивать данные из 128 таблиц _PostgreSQL_ и проводить статистические вычисления на стороне клиента. Сейчас запрос идёт в единственную таблицу _CLickhouse_ и использутся встроенные функции агрегации.
+
+### 3. **Skool** community platform ([SoCal Meetup slides, August 2024](https://github.com/user-attachments/files/17081161/ClickHouse.Meetup.pptx))
+
+_ClickHouse_ используется как платформа для анализа поведения пользователей, анализа результатов экспериментов с новыми функциями системы ([GrowthBook](https://docs.growthbook.io/warehouses/clickhouse)), а также наблюдения за состоянием системы ([Grafana](https://clickhouse.com/docs/integrations/grafana)). Более 100M новых записей в день. Мигрировали аналитическую платформу с _PostgeSQL_ на _ClickHouse_ (транзакционные данные по-прежнему в _PostgeSQL_). Удалось cниизить среднее время аналитических запросов с минут (_PostgeSQL_) до секунд (_ClickHouse_). Система развёрнута в _ClickHouse cloud_.
 
 ## Дополнительное задание
 
