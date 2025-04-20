@@ -1,12 +1,10 @@
-# Адаптация ClickHouse
-
 ## Примеры использования _ClickHouse_ в компаниях на рынке
 
 Примеры взяты со страницы [ClickHouse Adopters](https://clickhouse.com/docs/about-us/adopters).
 
 ### 1. **Deutsche Bank** ([Meetup Video, December 2022](https://www.youtube.com/watch?v=O3GJ6jag3Hc&list=PL0Z2YDlm0b3iNDUzpY1S3L_iV4nARda_U&index=11))
 
-Хранятся десятки разнородных датасетов c финансовыми данными. Объем данных исчисляется терабайтами.
+_Clickhouse_ используется с 2017г. Хранятся десятки разнородных датасетов c финансовыми данными (сделки, котировки, рыночные данные и т.п.). Объем данных исчисляется сотнями терабайт.
 
 #### Особенности
 
