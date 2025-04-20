@@ -1,1 +1,1 @@
-OTUS course: [ClickHouse для инженеров и архитекторов БД](https://otus.ru/lessons/clickhouse/)
+OTUS: [ClickHouse для инженеров и архитекторов БД](https://otus.ru/lessons/clickhouse/)
