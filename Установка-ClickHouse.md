@@ -28,7 +28,7 @@ SELECT count() FROM nyc_taxi.trips_small where payment_type = 1;
 
 ## 3. Проверка производительности
 
-Для проверки производительности, в соответствии с рекомендацией со слайдов презентации соответствующего занятия, используем другой тестовый датасет: [**Cell Tower**](https://clickhouse.com/docs/getting-started/example-datasets/cell-towers):
+Для проверки производительности, в соответствии с рекомендацией со слайдов презентации соответствующего занятия, используем другой тестовый датасет: [**Cell Tower**](https://clickhouse.com/docs/getting-started/example-datasets/cell-towers)
 
 ```shell
 echo "SELECT * FROM default.cell_towers LIMIT 10000000 OFFSET 10000000" | clickhouse-benchmark -i 10
