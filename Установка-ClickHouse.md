@@ -110,7 +110,11 @@ root@3329e3f61ff3:~# cat /etc/clickhouse-server/config.d/extra.xml
 root@3329e3f61ff3:~# cat /etc/clickhouse-server/users.d/default-profile-extra.xml
 
 <clickhouse>
-    <max_server_memory_usage_to_ram_ratio>0.25</max_server_memory_usage_to_ram_ratio>
+    <profiles>
+        <default>
+            <max_threads>1</max_threads>
+        </default>
+    </profiles>
 </clickhouse>
 ```
 
