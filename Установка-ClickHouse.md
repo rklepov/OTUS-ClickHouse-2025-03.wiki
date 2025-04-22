@@ -118,7 +118,9 @@ root@3329e3f61ff3:~# cat /etc/clickhouse-server/users.d/default-profile-extra.xm
 </clickhouse>
 ```
 
-Проверяем, что настройки действительно изменились (изменение параметра `max_server_memory_usage_to_ram_ratio` потребовало перезапуска сервера):
+Проверяем, что настройки действительно изменились (изменение параметра `max_server_memory_usage_to_ram_ratio` потребовало перезапуска сервера[^1]):
+
+[^1]: Хотя [утверждается](https://kb.altinity.com/altinity-kb-setup-and-maintenance/altinity-kb-server-config-files/#server-config-configxml-sections-which-dont-require-restart), что изменение этого параметра не требует рестарта.
 
 ```sql
 SELECT
