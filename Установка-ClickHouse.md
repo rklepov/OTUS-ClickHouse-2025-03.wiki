@@ -21,7 +21,7 @@ docker exec -it my-clickhouse-server clickhouse-client
 Здесь загружаем датасет [**New York Taxi Data**](https://clickhouse.com/docs/getting-started/example-datasets/nyc-taxi) в соответствии с инструкциями на сайте. Для проверки успешности загрузки выполняем запрос:
 
 ```sql
-SELECT count() FROM nyc_taxi.trips_small where payment_type = 1;
+SELECT count() FROM nyc_taxi.trips_small WHERE payment_type = 1;
 ```
 
 ![Load New York Taxi Data test dataset][Load_New_York_Taxi_Data_test_dataset]
