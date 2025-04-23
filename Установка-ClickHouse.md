@@ -1,6 +1,4 @@
-# Установка ClickHouse
-
-Я работаю локально через [VirtualBox](https://www.virtualbox.org/) на Linux [CentOS 9](https://www.centos.org/stream9/) (4 CPU, 8GB RAM).
+> Я работаю локально через [VirtualBox](https://www.virtualbox.org/) на Linux [CentOS 9](https://www.centos.org/stream9/) (4 CPU, 8GB RAM).
 
 ## 1. Установка _ClickHouse_ через _Docker_ ([_Podman_](https://podman.io/))
 
