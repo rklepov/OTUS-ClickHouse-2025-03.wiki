@@ -425,7 +425,7 @@ CREATE OR REPLACE TABLE nyc_taxi.tmp_trips AS nyc_taxi.trips_small
 Ok.
 ```
 
-Переносим отсоединённую партицию во временную таблице перемещая директорию на диске (через *shell*):
+Переносим отсоединённую партицию во временную таблицу перемещая директорию на диске (через *shell*):
 
 ```shell
 root@3329e3f61ff3:~# mv /var/lib/clickhouse/data/nyc_taxi/trips_small/detached/201508_2_8_1/ /var/lib/clickhouse/data/nyc_taxi/tmp_trips/detached/
