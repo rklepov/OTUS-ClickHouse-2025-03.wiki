@@ -428,7 +428,9 @@ Ok.
 Переносим отсоединённую партицию во временную таблицу перемещая директорию на диске (через *shell*):
 
 ```shell
-root@3329e3f61ff3:~# mv /var/lib/clickhouse/data/nyc_taxi/trips_small/detached/201508_2_8_1/ /var/lib/clickhouse/data/nyc_taxi/tmp_trips/detached/
+root@3329e3f61ff3:~# mv \
+    /var/lib/clickhouse/data/nyc_taxi/trips_small/detached/201508_2_8_1/ \
+    /var/lib/clickhouse/data/nyc_taxi/tmp_trips/detached/
 ```
 
 Подключаем партицию во временную таблицу:
@@ -482,7 +484,8 @@ WHERE database = 'nyc_taxi'
 Переносим изменённые данные из партиции временной таблицы обратно в основную таблицу (через архив):
 
 ```shell
-root@3329e3f61ff3:~# tar -czvf updated_trips_201508.tgz -C /var/lib/clickhouse/data/nyc_taxi/tmp_trips/ 201508_3_3_0
+root@3329e3f61ff3:~# tar -czvf updated_trips_201508.tgz \
+    -C /var/lib/clickhouse/data/nyc_taxi/tmp_trips/ 201508_3_3_0
 201508_3_3_0/
 201508_3_3_0/primary.cidx
 201508_3_3_0/trip_id.bin
@@ -490,7 +493,8 @@ root@3329e3f61ff3:~# tar -czvf updated_trips_201508.tgz -C /var/lib/clickhouse/d
 . . . . .
 201508_3_3_0/metadata_version.txt
 
-root@3329e3f61ff3:~# tar -xzvf updated_trips_201508.tgz -C /var/lib/clickhouse/data/nyc_taxi/trips_small/detached/
+root@3329e3f61ff3:~# tar -xzvf updated_trips_201508.tgz \
+    -C /var/lib/clickhouse/data/nyc_taxi/trips_small/detached/
 201508_3_3_0/
 201508_3_3_0/primary.cidx
 201508_3_3_0/trip_id.bin
