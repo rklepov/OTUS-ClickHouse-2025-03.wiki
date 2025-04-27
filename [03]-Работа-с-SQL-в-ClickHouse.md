@@ -1,4 +1,4 @@
-> *При выполнении первой части задания (меню) использовалась языковая модель [DeepSeek](https://chat.deepseek.com/).*
+> *При выполнении первой части задания использовалась языковая модель [DeepSeek](https://chat.deepseek.com/).*
 
 ## 1. Создание БД
 
@@ -247,7 +247,7 @@ LIMIT 10
 
 ## 6. Материализация таблицы
 
-Здесь в целом следуем инструкциям со страницы [New York Taxi Data](https://clickhouse.com/docs/getting-started/example-datasets/nyc-taxi), однако для дальнейшей практики с партициями сразу делаем таблицу партицированной (по месяцу поездки). Также для большей нагдялности отключаем таймаут на удаление неактивных партов ([`old_parts_lifetime`](https://clickhouse.com/docs/operations/settings/merge-tree-settings#old_parts_lifetime)).
+Здесь в целом следуем инструкциям со страницы [New York Taxi Data](https://clickhouse.com/docs/getting-started/example-datasets/nyc-taxi), однако для дальнейшей практики с партициями сразу делаем таблицу партицированной (по месяцу поездки). Также для большей наглядности отключаем таймаут на удаление неактивных партов ([`old_parts_lifetime`](https://clickhouse.com/docs/operations/settings/merge-tree-settings#old_parts_lifetime)).
 
 ```sql
 CREATE DATABASE nyc_taxi;
@@ -374,7 +374,7 @@ ORDER BY month ASC
    └─────────────────┴──────────────┘
 ```
 
-Отсоединяем парицию за август 2015г. и повторяем запрос:
+Отсоединяем партицию за август 2015г. и повторяем запрос:
 
 ```sql
 ALTER TABLE nyc_taxi.trips_small
