@@ -1,11 +1,11 @@
-# [05]
-
 ```sql
 SELECT version()
    ┌─version()─┐
 1. │ 25.4.2.31 │
    └───────────┘
 ```
+
+> Ниже вывод `clickhouse-client` был модифицирован для краткости и удобства чтения (удалена лишняя в данном контексте информация вроде *Query id* и т.п.)
 
 ## 1. [VersionedCollapsingMergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/versionedcollapsingmergetree)
 
@@ -20,12 +20,10 @@ CREATE TABLE tbl1
 )
 ENGINE = VersionedCollapsingMergeTree(Sign, Version)
 ORDER BY UserID
-
 0 rows in set. Elapsed: 0.020 sec.
 
 
 INSERT INTO tbl1 VALUES (4324182021466249494, 5, 146, -1, 1);
-
 1 row in set. Elapsed: 0.009 sec.
 
 
@@ -33,12 +31,10 @@ SELECT * FROM tbl1
    ┌──────────────UserID─┬─PageViews─┬─Duration─┬─Sign─┬─Version─┐
 1. │ 4324182021466249494 │         5 │      146 │   -1 │       1 │
    └─────────────────────┴───────────┴──────────┴──────┴─────────┘
-
 1 row in set. Elapsed: 0.003 sec.
 
 
 INSERT INTO tbl1 VALUES (4324182021466249494, 5, 146, 1, 1),(4324182021466249494, 6, 185, 1, 2);
-
 2 rows in set. Elapsed: 0.011 sec.
 
 
@@ -48,7 +44,6 @@ SELECT * FROM tbl1
 2. │ 4324182021466249494 │         6 │      185 │    1 │       2 │
 3. │ 4324182021466249494 │         5 │      146 │   -1 │       1 │
    └─────────────────────┴───────────┴──────────┴──────┴─────────┘
-
 3 rows in set. Elapsed: 0.006 sec.
 
 
@@ -56,7 +51,6 @@ SELECT * FROM tbl1 FINAL
    ┌──────────────UserID─┬─PageViews─┬─Duration─┬─Sign─┬─Version─┐
 1. │ 4324182021466249494 │         6 │      185 │    1 │       2 │
    └─────────────────────┴───────────┴──────────┴──────┴─────────┘
-
 1 row in set. Elapsed: 0.009 sec.
 
 ```
@@ -73,12 +67,10 @@ CREATE TABLE tbl2
 )
 ENGINE = ReplacingMergeTree()
 ORDER BY key
-
 0 rows in set. Elapsed: 0.021 sec.
 
 
 INSERT INTO tbl2 Values(1,1),(1,2),(2,1);
-
 3 rows in set. Elapsed: 0.012 sec.
 
 
@@ -87,7 +79,6 @@ SELECT * FROM tbl2
 1. │   1 │     2 │
 2. │   2 │     1 │
    └─────┴───────┘
-
 2 rows in set. Elapsed: 0.004 sec.
 ```
 
@@ -106,12 +97,10 @@ CREATE TABLE tbl3
 ENGINE = ReplacingMergeTree()
 PRIMARY KEY id
 ORDER BY (id, status)
-
 0 rows in set. Elapsed: 0.022 sec.
 
 
 INSERT INTO tbl3 VALUES (23, 'success', '1000', 'Confirmed');
-
 1 row in set. Elapsed: 0.010 sec.
 
 
@@ -119,12 +108,10 @@ SELECT * FROM tbl3 WHERE id = 23
    ┌─id─┬─status──┬─price─┬─comment───┐
 1. │ 23 │ success │ 1000  │ Confirmed │
    └────┴─────────┴───────┴───────────┘
-
 1 row in set. Elapsed: 0.006 sec.
 
 
 INSERT INTO tbl3 VALUES (23, 'success', '2000', 'Cancelled');
-
 1 row in set. Elapsed: 0.007 sec.
 
 
@@ -133,7 +120,6 @@ SELECT * FROM tbl3 WHERE id = 23
 1. │ 23 │ success │ 1000  │ Confirmed │
 2. │ 23 │ success │ 2000  │ Cancelled │
    └────┴─────────┴───────┴───────────┘
-
 2 rows in set. Elapsed: 0.012 sec.
 
 
@@ -141,7 +127,6 @@ SELECT * FROM tbl3 FINAL WHERE id = 23
    ┌─id─┬─status──┬─price─┬─comment───┐
 1. │ 23 │ success │ 2000  │ Cancelled │
    └────┴─────────┴───────┴───────────┘
-
 1 row in set. Elapsed: 0.005 sec.
 
 ```
@@ -160,16 +145,13 @@ CREATE TABLE tbl4
 ENGINE = MergeTree()
 PARTITION BY toYYYYMM(StartDate)
 ORDER BY (CounterID, StartDate)
-
 0 rows in set. Elapsed: 0.019 sec.
 
 
 INSERT INTO tbl4 VALUES(0, '2019-11-11', 1);
-
 1 row in set. Elapsed: 0.011 sec.
 
 INSERT INTO tbl4 VALUES(1, '2019-11-12', 1);
-
 1 row in set. Elapsed: 0.011 sec.
 
 
@@ -182,7 +164,6 @@ CREATE TABLE tbl5
 ENGINE = AggregatingMergeTree()
 PARTITION BY toYYYYMM(StartDate)
 ORDER BY (CounterID, StartDate)
-
 0 rows in set. Elapsed: 0.025 sec.
 
 
@@ -194,12 +175,10 @@ FROM tbl4
 GROUP BY
     CounterID,
     StartDate
-
 0 rows in set. Elapsed: 0.016 sec.
 
 
 INSERT INTO tbl5 VALUES (1,'2019-11-12',1);
-
 Error on processing query: Code: 53. DB::Exception: Cannot convert UInt64 to AggregateFunction(uniq, UInt64):
 While executing ValuesBlockInputFormat: data for INSERT was parsed from query. (TYPE_MISMATCH)
 (version 25.4.2.31 (official build))
@@ -215,7 +194,6 @@ GROUP BY
 1. │     1 │
 2. │     1 │
    └───────┘
-
 2 rows in set. Elapsed: 0.007 sec.
 ```
 
@@ -237,17 +215,14 @@ CREATE TABLE tbl6
 ENGINE = CollapsingMergeTree(sign)
 PRIMARY KEY id
 ORDER BY (id, status)
-
 0 rows in set. Elapsed: 0.019 sec.
 
 
 INSERT INTO tbl6 VALUES (23, 'success', '1000', 'Confirmed', 1);
-
 1 row in set. Elapsed: 0.014 sec.
 
 
 INSERT INTO tbl6 VALUES (23, 'success', '1000', 'Confirmed', -1), (23, 'success', '2000', 'Cancelled', 1);
-
 2 rows in set. Elapsed: 0.010 sec.
 
 
@@ -257,7 +232,6 @@ SELECT * FROM tbl6
 2. │ 23 │ success │ 2000  │ Cancelled │    1 │
 3. │ 23 │ success │ 1000  │ Confirmed │    1 │
    └────┴─────────┴───────┴───────────┴──────┘
-
 3 rows in set. Elapsed: 0.009 sec.
 
 
@@ -265,7 +239,6 @@ SELECT * FROM tbl6 FINAL
    ┌─id─┬─status──┬─price─┬─comment───┬─sign─┐
 1. │ 23 │ success │ 2000  │ Cancelled │    1 │
    └────┴─────────┴───────┴───────────┴──────┘
-
 1 row in set. Elapsed: 0.004 sec.
 ```
 
