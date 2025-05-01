@@ -19,7 +19,7 @@ CREATE TABLE tbl1
     `Version` UInt8
 )
 ENGINE = VersionedCollapsingMergeTree(Sign, Version)
-ORDER BY UserID
+ORDER BY UserID;
 0 rows in set. Elapsed: 0.020 sec.
 
 
@@ -66,7 +66,7 @@ CREATE TABLE tbl2
     `value` UInt32
 )
 ENGINE = ReplacingMergeTree()
-ORDER BY key
+ORDER BY key;
 0 rows in set. Elapsed: 0.021 sec.
 
 
@@ -96,7 +96,7 @@ CREATE TABLE tbl3
 )
 ENGINE = ReplacingMergeTree()
 PRIMARY KEY id
-ORDER BY (id, status)
+ORDER BY (id, status);
 0 rows in set. Elapsed: 0.022 sec.
 
 
@@ -144,7 +144,7 @@ CREATE TABLE tbl4
 )
 ENGINE = MergeTree()
 PARTITION BY toYYYYMM(StartDate)
-ORDER BY (CounterID, StartDate)
+ORDER BY (CounterID, StartDate);
 0 rows in set. Elapsed: 0.019 sec.
 
 
@@ -163,7 +163,7 @@ CREATE TABLE tbl5
 )
 ENGINE = AggregatingMergeTree()
 PARTITION BY toYYYYMM(StartDate)
-ORDER BY (CounterID, StartDate)
+ORDER BY (CounterID, StartDate);
 0 rows in set. Elapsed: 0.025 sec.
 
 
@@ -214,7 +214,7 @@ CREATE TABLE tbl6
 )
 ENGINE = CollapsingMergeTree(sign)
 PRIMARY KEY id
-ORDER BY (id, status)
+ORDER BY (id, status);
 0 rows in set. Elapsed: 0.019 sec.
 
 
