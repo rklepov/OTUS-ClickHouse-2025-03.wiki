@@ -117,8 +117,8 @@ INSERT INTO tbl3 VALUES (23, 'success', '2000', 'Cancelled');
 
 SELECT * FROM tbl3 WHERE id = 23
    ┌─id─┬─status──┬─price─┬─comment───┐
-1. │ 23 │ success │ 1000  │ Confirmed │
-2. │ 23 │ success │ 2000  │ Cancelled │
+1. │ 23 │ success │ 2000  │ Cancelled │
+2. │ 23 │ success │ 1000  │ Confirmed │
    └────┴─────────┴───────┴───────────┘
 2 rows in set. Elapsed: 0.012 sec.
 
