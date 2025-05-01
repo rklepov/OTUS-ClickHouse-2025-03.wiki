@@ -1,3 +1,5 @@
+# [05]
+
 ```sql
 SELECT version()
    ┌─version()─┐
@@ -27,8 +29,7 @@ INSERT INTO tbl1 VALUES (4324182021466249494, 5, 146, -1, 1);
 1 row in set. Elapsed: 0.009 sec.
 
 
-SELECT *
-FROM tbl1
+SELECT * FROM tbl1
    ┌──────────────UserID─┬─PageViews─┬─Duration─┬─Sign─┬─Version─┐
 1. │ 4324182021466249494 │         5 │      146 │   -1 │       1 │
    └─────────────────────┴───────────┴──────────┴──────┴─────────┘
@@ -41,8 +42,7 @@ INSERT INTO tbl1 VALUES (4324182021466249494, 5, 146, 1, 1),(4324182021466249494
 2 rows in set. Elapsed: 0.011 sec.
 
 
-SELECT *
-FROM tbl1
+SELECT * FROM tbl1
    ┌──────────────UserID─┬─PageViews─┬─Duration─┬─Sign─┬─Version─┐
 1. │ 4324182021466249494 │         5 │      146 │    1 │       1 │
 2. │ 4324182021466249494 │         6 │      185 │    1 │       2 │
@@ -52,9 +52,7 @@ FROM tbl1
 3 rows in set. Elapsed: 0.006 sec.
 
 
-SELECT *
-FROM tbl1
-FINAL
+SELECT * FROM tbl1 FINAL
    ┌──────────────UserID─┬─PageViews─┬─Duration─┬─Sign─┬─Version─┐
 1. │ 4324182021466249494 │         6 │      185 │    1 │       2 │
    └─────────────────────┴───────────┴──────────┴──────┴─────────┘
@@ -84,8 +82,7 @@ INSERT INTO tbl2 Values(1,1),(1,2),(2,1);
 3 rows in set. Elapsed: 0.012 sec.
 
 
-SELECT *
-FROM tbl2
+SELECT * FROM tbl2
    ┌─key─┬─value─┐
 1. │   1 │     2 │
 2. │   2 │     1 │
@@ -118,9 +115,7 @@ INSERT INTO tbl3 VALUES (23, 'success', '1000', 'Confirmed');
 1 row in set. Elapsed: 0.010 sec.
 
 
-SELECT *
-FROM tbl3
-WHERE id = 23
+SELECT * FROM tbl3 WHERE id = 23
    ┌─id─┬─status──┬─price─┬─comment───┐
 1. │ 23 │ success │ 1000  │ Confirmed │
    └────┴─────────┴───────┴───────────┘
@@ -133,9 +128,7 @@ INSERT INTO tbl3 VALUES (23, 'success', '2000', 'Cancelled');
 1 row in set. Elapsed: 0.007 sec.
 
 
-SELECT *
-FROM tbl3
-WHERE id = 23
+SELECT * FROM tbl3 WHERE id = 23
    ┌─id─┬─status──┬─price─┬─comment───┐
 1. │ 23 │ success │ 1000  │ Confirmed │
 2. │ 23 │ success │ 2000  │ Cancelled │
@@ -144,10 +137,7 @@ WHERE id = 23
 2 rows in set. Elapsed: 0.012 sec.
 
 
-SELECT *
-FROM tbl3
-FINAL
-WHERE id = 23
+SELECT * FROM tbl3 FINAL WHERE id = 23
    ┌─id─┬─status──┬─price─┬─comment───┐
 1. │ 23 │ success │ 2000  │ Cancelled │
    └────┴─────────┴───────┴───────────┘
@@ -210,7 +200,9 @@ GROUP BY
 
 INSERT INTO tbl5 VALUES (1,'2019-11-12',1);
 
-Error on processing query: Code: 53. DB::Exception: Cannot convert UInt64 to AggregateFunction(uniq, UInt64): While executing ValuesBlockInputFormat: data for INSERT was parsed from query. (TYPE_MISMATCH) (version 25.4.2.31 (official build))
+Error on processing query: Code: 53. DB::Exception: Cannot convert UInt64 to AggregateFunction(uniq, UInt64):
+While executing ValuesBlockInputFormat: data for INSERT was parsed from query. (TYPE_MISMATCH)
+(version 25.4.2.31 (official build))
 
 
 SELECT uniqMerge(UserID) AS state
@@ -259,8 +251,7 @@ INSERT INTO tbl6 VALUES (23, 'success', '1000', 'Confirmed', -1), (23, 'success'
 2 rows in set. Elapsed: 0.010 sec.
 
 
-SELECT *
-FROM tbl6
+SELECT * FROM tbl6
    ┌─id─┬─status──┬─price─┬─comment───┬─sign─┐
 1. │ 23 │ success │ 1000  │ Confirmed │   -1 │
 2. │ 23 │ success │ 2000  │ Cancelled │    1 │
@@ -270,9 +261,7 @@ FROM tbl6
 3 rows in set. Elapsed: 0.009 sec.
 
 
-SELECT *
-FROM tbl6
-FINAL
+SELECT * FROM tbl6 FINAL
    ┌─id─┬─status──┬─price─┬─comment───┬─sign─┐
 1. │ 23 │ success │ 2000  │ Cancelled │    1 │
    └────┴─────────┴───────┴───────────┴──────┘
