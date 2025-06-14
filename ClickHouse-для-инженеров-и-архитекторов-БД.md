@@ -1,1 +1,0 @@
-https://otus.ru/lessons/clickhouse
