@@ -1,1 +1,0 @@
-[ClickHouse для инженеров и архитекторов БД](https://otus.ru/lessons/clickhouse/)
