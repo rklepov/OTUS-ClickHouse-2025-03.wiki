@@ -219,13 +219,13 @@ WHERE database IN ('hw13')
 root@clickhouse-01:/# clickhouse-backup create -t "hw13.*" mybackup
 
 root@clickhouse-01:/# clickhouse-backup list local
-mybackup   20/06/2025 19:34:43   local      all:3.42KiB,data:2.31KiB,arch:0B,obj:1.11KiB,meta:0B,rbac:0B,conf:0B   regular
+mybackup   20/06/2025 21:28:18   local       all:3.42KiB,data:2.31KiB,arch:0B,obj:1.11KiB,meta:0B,rbac:0B,conf:0B          regular
 
 root@clickhouse-01:/# ls -hAlF /var/lib/clickhouse/backup/mybackup/shadow/hw13/
 total 0
-drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 19:34 table1/
-drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 19:34 table2/
-drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 19:34 table3/
+drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 21:28 table1/
+drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 21:28 table2/
+drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 21:28 table3/
 ```
 
 Загружаем резервную копию в хранилище *S3*.
@@ -234,8 +234,8 @@ drwxr-x---. 3 clickhouse clickhouse 21 Jun 20 19:34 table3/
 root@clickhouse-01:/# clickhouse-backup upload mybackup
 
 root@clickhouse-01:/# clickhouse-backup list all
-mybackup   20/06/2025 19:34:43   local       all:3.42KiB,data:2.31KiB,arch:0B,obj:1.11KiB,meta:0B,rbac:0B,conf:0B          regular
-mybackup   20/06/2025 19:36:16   remote      all:28.29KiB,data:2.31KiB,arch:27.00KiB,obj:0B,meta:1.29KiB,rbac:0B,conf:0B   tar, regular
+mybackup   20/06/2025 21:28:18   local       all:3.42KiB,data:2.31KiB,arch:0B,obj:1.11KiB,meta:0B,rbac:0B,conf:0B          regular
+mybackup   20/06/2025 21:28:29   remote      all:28.29KiB,data:2.31KiB,arch:27.00KiB,obj:0B,meta:1.29KiB,rbac:0B,conf:0B   tar, regular
 ```
 
 Проверим, как выглядят загруженные данные через веб-интерфейс *консоли MinIO*.
@@ -246,12 +246,12 @@ mybackup   20/06/2025 19:36:16   remote      all:28.29KiB,data:2.31KiB,arch:27.0
 
 ```shell
 bash-5.1# mc ls local/clickhouse-backup/mybackup/shadow/hw13
-[2025-06-20 19:42:18 UTC]     0B table1/
-[2025-06-20 19:42:18 UTC]     0B table2/
-[2025-06-20 19:42:18 UTC]     0B table3/
+[2025-06-20 21:36:38 UTC]     0B table1/
+[2025-06-20 21:36:38 UTC]     0B table2/
+[2025-06-20 21:36:38 UTC]     0B table3/
 
 bash-5.1# mc ls local/clickhouse-backup/mybackup/shadow/hw13/table1
-[2025-06-20 19:36:16 UTC] 9.0KiB STANDARD default_all_1_1_0.tar
+[2025-06-20 21:28:29 UTC] 9.0KiB STANDARD default_all_1_1_0.tar
 ```
 
 Поскольку backup был успешно загружен в хранилище *S3*, то локальную копию можно удалить.
@@ -260,7 +260,7 @@ bash-5.1# mc ls local/clickhouse-backup/mybackup/shadow/hw13/table1
 root@clickhouse-01:/# clickhouse-backup delete local mybackup
 
 root@clickhouse-01:/# clickhouse-backup list all
-mybackup   20/06/2025 19:36:16   remote      all:28.29KiB,data:2.31KiB,arch:27.00KiB,obj:0B,meta:1.29KiB,rbac:0B,conf:0B   tar, regular
+mybackup   20/06/2025 21:28:29   remote      all:28.29KiB,data:2.31KiB,arch:27.00KiB,obj:0B,meta:1.29KiB,rbac:0B,conf:0B   tar, regular
 ```
 
 [minio_console]: https://github.com/rklepov/OTUS-ClickHouse-2025-03/blob/main/2025-06-11_StoragePolicy/hw13/minio_console.png
@@ -338,7 +338,7 @@ FROM hw13.table3
 root@clickhouse-01:/# clickhouse-backup download mybackup
 
 root@clickhouse-01:/# clickhouse-backup list local
-mybackup   20/06/2025 19:34:43   local      all:3.60KiB,data:2.31KiB,arch:0B,obj:1.29KiB,meta:0B,rbac:0B,conf:0B   regular
+mybackup   20/06/2025 21:28:18   local      all:3.60KiB,data:2.31KiB,arch:0B,obj:1.29KiB,meta:0B,rbac:0B,conf:0B   regular
 
 root@clickhouse-01:/# clickhouse-backup restore mybackup
 ```
