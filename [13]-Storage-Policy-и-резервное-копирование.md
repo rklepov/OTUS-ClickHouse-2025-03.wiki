@@ -8,59 +8,59 @@
 
 2. Будем запускать 2 сервера (*ClickHouse* и *S3*) в [виртуальной сети](https://docs.docker.com/compose/how-tos/networking/) `docker compose`.
 
-<details>
+   <details>
 
-<summary>docker-compose.yaml</summary>
+   <summary>docker-compose.yaml</summary>
 
-```yaml
-version: "3.8"
-services:
-  clickhouse-01:
-    image: "clickhouse/clickhouse-server:${CHVER:-latest}"
-    user: "0:0"
-    container_name: clickhouse-01
-    networks:
-      - net
-    hostname: clickhouse-01
-    volumes:
-      - ${PWD}/fs/volumes/clickhouse-01/etc/clickhouse-server/config.d/config.xml:/etc/clickhouse-server/config.d/config.xml:Z
-      - ${PWD}/fs/volumes/clickhouse-01/etc/clickhouse-server/users.d/users.xml:/etc/clickhouse-server/users.d/users.xml:Z
-      - ${PWD}/fs/volumes/clickhouse-01/etc/clickhouse-backup/config.yml:/etc/clickhouse-backup/config.yml:Z
-    ports:
-      - "0.0.0.0:18123:8123"
-      - "0.0.0.0:19000:9000"
-    depends_on:
-      - minio-s3
+   ```yaml
+   version: "3.8"
+   services:
+   clickhouse-01:
+      image: "clickhouse/clickhouse-server:${CHVER:-latest}"
+      user: "0:0"
+      container_name: clickhouse-01
+      networks:
+         - net
+      hostname: clickhouse-01
+      volumes:
+         - ${PWD}/fs/volumes/clickhouse-01/etc/clickhouse-server/config.d/config.xml:/etc/clickhouse-server/config.d/config.xml:Z
+         - ${PWD}/fs/volumes/clickhouse-01/etc/clickhouse-server/users.d/users.xml:/etc/clickhouse-server/users.d/users.xml:Z
+         - ${PWD}/fs/volumes/clickhouse-01/etc/clickhouse-backup/config.yml:/etc/clickhouse-backup/config.yml:Z
+      ports:
+         - "0.0.0.0:18123:8123"
+         - "0.0.0.0:19000:9000"
+      depends_on:
+         - minio-s3
 
-  minio-s3:
-    image: "quay.io/minio/minio"
-    container_name: minio-s3
-    networks:
-      - net
-    hostname: minio-s3
-    command: ["server", "/data", "--console-address", ":9001"]
-    volumes:
-      - s3:/data:Z
-    ports:
-      - "0.0.0.0:19090:9000"
-      - "0.0.0.0:19091:9001"
-    environment:
-      - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minio}
-      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-miniosecret}
+   minio-s3:
+      image: "quay.io/minio/minio"
+      container_name: minio-s3
+      networks:
+         - net
+      hostname: minio-s3
+      command: ["server", "/data", "--console-address", ":9001"]
+      volumes:
+         - s3:/data:Z
+      ports:
+         - "0.0.0.0:19090:9000"
+         - "0.0.0.0:19091:9001"
+      environment:
+         - MINIO_ROOT_USER=${MINIO_ROOT_USER:-minio}
+         - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:-miniosecret}
 
-networks:
-  net:
-    driver: bridge
+   networks:
+   net:
+      driver: bridge
 
-volumes:
-  s3:
-```
+   volumes:
+   s3:
+   ```
 
-</details>
+   </details>
 
 3. Утилита `clickhouse-backup` будет установлена непосредственно в контейнер с сервером *ClickHouse* вручную.
 
-Конфигурационные файлы решения целиком можно найти в [текущем](https://github.com/rklepov/OTUS-ClickHouse-2025-03/tree/main/2025-06-11_StoragePolicy/hw13) репозитории.
+Конфигурационные файлы решения целиком можно найти в текущем [репозитории](https://github.com/rklepov/OTUS-ClickHouse-2025-03/tree/main/2025-06-11_StoragePolicy/hw13).
 
 Запустим контейнеры с помощью команды `docker compose up -d`.
 
@@ -121,6 +121,118 @@ Version:         2.6.23
 Git Commit:      a9f9ce80bd355c209acfa96166a85a2ac269899c
 Build Date:      2025-06-18
 ```
+
+Настройки `clickhouse-backup` содержатся в файле `/etc/clickhouse-backup/config.yml` (он также доступен в текущем [репозитории](https://github.com/rklepov/OTUS-ClickHouse-2025-03/blob/main/2025-06-11_StoragePolicy/hw13/fs/volumes/clickhouse-01/etc/clickhouse-backup/config.yml)).
+
+<details>
+
+<summary>/etc/clickhouse-backup/config.yml</summary>
+
+```yaml
+general:
+    remote_storage: s3
+    max_file_size: 0
+    backups_to_keep_local: 0
+    backups_to_keep_remote: 0
+    log_level: warning
+    allow_empty_backups: false
+    download_concurrency: 2
+    upload_concurrency: 1
+    upload_max_bytes_per_second: 0
+    download_max_bytes_per_second: 0
+    object_disk_server_side_copy_concurrency: 32
+    allow_object_disk_streaming: false
+    use_resumable_state: true
+    restore_schema_on_cluster: ""
+    upload_by_part: true
+    download_by_part: true
+    restore_database_mapping: {}
+    restore_table_mapping: {}
+    retries_on_failure: 3
+    retries_pause: 5s
+    watch_interval: 1h
+    full_interval: 24h
+    watch_backup_name_template: shard{shard}-{type}-{time:20060102150405}
+    sharded_operation_mode: ""
+    cpu_nice_priority: 15
+    io_nice_priority: idle
+    rbac_backup_always: true
+    rbac_conflict_resolution: recreate
+    retriesduration: 5s
+    watchduration: 1h0m0s
+    fullduration: 24h0m0s
+clickhouse:
+    username: default
+    password: ""
+    host: clickhouse-01
+    port: 9000
+    disk_mapping: {}
+    skip_tables:
+        - system.*
+        - INFORMATION_SCHEMA.*
+        - information_schema.*
+        - _temporary_and_external_tables.*
+    skip_table_engines: []
+    skip_disks: []
+    skip_disk_types: []
+    timeout: 30m
+    freeze_by_part: false
+    freeze_by_part_where: ""
+    use_embedded_backup_restore: false
+    embedded_backup_disk: ""
+    backup_mutations: true
+    restore_as_attach: false
+    check_parts_columns: true
+    secure: false
+    skip_verify: false
+    sync_replicated_tables: false
+    log_sql_queries: true
+    config_dir: /etc/clickhouse-server/
+    restart_command: exec:systemctl restart clickhouse-server
+    ignore_not_exists_error_during_freeze: true
+    check_replicas_before_attach: true
+    default_replica_path: /clickhouse/tables/{cluster}/{shard}/{database}/{table}
+    default_replica_name: '{replica}'
+    tls_key: ""
+    tls_cert: ""
+    tls_ca: ""
+    max_connections: 2
+    debug: false
+s3:
+    access_key: "minio"
+    secret_key: "miniosecret"
+    bucket: clickhouse-backup
+    endpoint: http://minio-s3:9000
+    region: "xyz"
+    acl: private
+    assume_role_arn: ""
+    force_path_style: true
+    path: ""
+    object_disk_path: ""
+    disable_ssl: true
+    compression_level: 1
+    compression_format: tar
+    sse: ""
+    sse_kms_key_id: ""
+    sse_customer_algorithm: ""
+    sse_customer_key: ""
+    sse_customer_key_md5: ""
+    sse_kms_encryption_context: ""
+    disable_cert_verification: false
+    use_custom_storage_class: false
+    storage_class: STANDARD
+    custom_storage_class_map: {}
+    concurrency: 3
+    max_parts_count: 4000
+    allow_multipart_download: false
+    object_labels: {}
+    request_payer: ""
+    check_sum_algorithm: ""
+    retry_mode: standard
+    debug: false
+```
+
+</details>
 
 > В данном пункте задания я не совсем понял смысл указания *"настройте политику хранения (storage policy) в конфигурации ClickHouse"*. `clickhouse-backup` не использует политики хранения. В последующих частях задания они тоже не требуются. Поэтому данное действие я опустил.
 
