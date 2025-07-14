@@ -389,10 +389,9 @@ CREATE PUBLICATION
 
 Синхронизация занимает некоторое время. После окончания переноса данных статус выглядит так:
 
-![Airbyte sync completed][airbyte_synс_completed]
+![Airbyte sync completed][airbyte_sync_completed]
 
-[airbyte_
-_completed]: https://github.com/rklepov/OTUS-ClickHouse-2025-03/blob/main/2025-06-25_DI/hw16/img/airbyte_synс_completed.png
+[airbyte_sync_completed]: https://github.com/rklepov/OTUS-ClickHouse-2025-03/blob/main/2025-06-25_DI/hw16/img/airbyte_sync_completed.png
 
 ### Состояние целевой БД
 
