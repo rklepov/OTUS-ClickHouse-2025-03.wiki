@@ -1,5 +1,3 @@
-# [16] Загрузка данных в ClickHouse
-
 В данной работе я буду решать задачу переноса данных из БД *PostgreSQL* в БД *ClickHouse* через ETL пайплайн. В качестве DI инструмента я выбрал [*Airbyte*](https://github.com/airbytehq/airbyte).
 
 > Очевидно, что подобную задачу можно было бы проще решить с помощью [соответствующего](https://clickhouse.com/docs/integrations/postgresql#using-the-postgresql-table-engine) интеграционного движка *ClickHouse*. Однако в этом задании нашей целью является исследование DI инструментов и настройка конвейера ETL.
