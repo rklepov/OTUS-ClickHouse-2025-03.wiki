@@ -504,7 +504,7 @@ SETTINGS index_granularity = 8192
 
 > Почему в созданной таблице *ClickHouse* именно такой порядок колонок я пока затрудняюсь ответить. Вероятно, что он произвольный.
 
-Наконец, посмотрим на загруженные данные. Сделаем запрос аналогичный запросу к *view* **airports** из *PostgreSQL* выше. Для исключения служебных полей используем функцию [динамического формирования списка колонок](https://clickhouse.com/docs/guides/developer/dynamic-column-selection).
+Наконец, посмотрим на загруженные данные. Сделаем запрос к таблице **bookings.airports**, аналогичный запросу к *view* **airports** из *PostgreSQL* выше. Для исключения служебных полей используем функцию [динамического формирования списка колонок](https://clickhouse.com/docs/guides/developer/dynamic-column-selection).
 
 ```sql
 SELECT COLUMNS('.*') EXCEPT '^_.*'
