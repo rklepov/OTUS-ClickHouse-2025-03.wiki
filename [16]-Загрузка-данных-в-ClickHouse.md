@@ -333,7 +333,7 @@ ALTER TABLE ticket_flights  REPLICA IDENTITY DEFAULT;
 ALTER TABLE tickets         REPLICA IDENTITY DEFAULT;
 ```
 
-Создаём публикацию для таблиц.
+Создаём *публикацию* для таблиц.
 
 ```sql
 demo=> CREATE PUBLICATION airbyte_publication FOR TABLE aircrafts_data, airports_data, boarding_passes, bookings, flights, seats, ticket_flights, tickets;
