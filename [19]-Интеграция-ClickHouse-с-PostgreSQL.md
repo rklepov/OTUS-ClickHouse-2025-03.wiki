@@ -1,6 +1,6 @@
-## Архитектура решения
-
 ![Querying Postgres from ClickHouse](https://clickhouse.com/uploads/clickhouse_postgres_options_217fcacd7b.png)
+
+## Архитектура решения
 
 Здесь я собираюсь в целом повторить структуру решения из задания [*[16] Загрузка данных в ClickHouse*](https://github.com/rklepov/OTUS-ClickHouse-2025-03/wiki/%5B16%5D-%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B2-ClickHouse), где мы тоже переносили данные между БД *PostgreSQL* и *ClickHouse*, но только теперь без *Airbyte*.
 
@@ -296,7 +296,7 @@ LIMIT 10
 10 rows in set. Elapsed: 0.200 sec.
 ```
 
-### Движок БД [PostgreSQL](https://clickhouse.com/docs/engines/database-engines/postgresql)
+### Движок БД [`PostgreSQL`](https://clickhouse.com/docs/engines/database-engines/postgresql)
 
 Наконец, попробуем подключить БД **demo.bookings** из *PostgreSQL* целиком, используя соответствующий интеграционный движок БД в *ClickHouse*.
 
