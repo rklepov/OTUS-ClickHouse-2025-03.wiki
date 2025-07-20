@@ -1,6 +1,6 @@
 В данной работе я буду решать задачу переноса данных из БД *PostgreSQL* в БД *ClickHouse* через ETL пайплайн. В качестве DI инструмента я выбрал [*Airbyte*](https://github.com/airbytehq/airbyte).
 
-> Очевидно, что подобную задачу можно было бы проще решить с помощью [соответствующего](https://clickhouse.com/docs/integrations/postgresql#using-the-postgresql-table-engine) интеграционного движка *ClickHouse*. Однако в этом задании нашей целью является исследование DI инструментов и настройка конвейера ETL.
+> Очевидно, что подобную задачу можно было бы проще решить с помощью [соответствующего](https://clickhouse.com/docs/integrations/postgresql#using-the-postgresql-table-engine "Connecting ClickHouse to PostgreSQL") интеграционного движка *ClickHouse* (эта тема подробнее рассматривается в задании [*[19] Интеграция ClickHouse с PostgreSQL*](https://github.com/rklepov/OTUS-ClickHouse-2025-03/wiki/%5B16%5D-%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D0%B2-ClickHouse)). Однако в этом задании нашей целью является исследование DI инструментов и настройка конвейера ETL.
 
 ETL конвейер для этой задачи концептуально довольно простой. Но, я думаю, что для учебной работы этого вполне достаточно. Кроме того, настройка *Airbyte* сама по себе оказалась довольно трудоёмкой задачей.
 
