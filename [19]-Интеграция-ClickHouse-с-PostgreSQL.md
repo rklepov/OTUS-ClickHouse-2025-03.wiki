@@ -60,7 +60,7 @@ networks:
 
 Все файлы конфигурации можно найти в текущем [репозитории](https://github.com/rklepov/OTUS-ClickHouse-2025-03/tree/main/2025-07-07_PG/hw19).
 
-Запустим контейнеры с серверами *PostgreSQL* и *ClickHouse* помощью команды `docker compose up -d`.
+Запустим контейнеры с серверами *PostgreSQL* и *ClickHouse* c помощью команды `docker compose up -d`.
 
 ```shell
 $ docker ps
