@@ -215,7 +215,10 @@ CREATE OR REPLACE TABLE github_incoming_queue
     `member_login` LowCardinality(String)
 )
 ENGINE = Kafka
-SETTINGS kafka_broker_list = 'kafka1:19092', kafka_topic_list = 'github-incoming', kafka_group_name = 'clickhouse', kafka_format = 'JSONEachRow'
+SETTINGS kafka_broker_list = 'kafka1:19092',
+    kafka_topic_list = 'github-incoming',
+    kafka_group_name = 'clickhouse',
+    kafka_format = 'JSONEachRow'
 
 0 rows in set. Elapsed: 0.030 sec.
 ```
@@ -392,7 +395,10 @@ CREATE OR REPLACE TABLE github_outgoing_queue
     `path` String
 )
 ENGINE = Kafka
-SETTINGS kafka_broker_list = 'kafka1:19092', kafka_topic_list = 'github-outgoing', kafka_group_name = 'clickhouse', kafka_format = 'CSV'
+SETTINGS kafka_broker_list = 'kafka1:19092',
+    kafka_topic_list = 'github-outgoing',
+    kafka_group_name = 'clickhouse',
+    kafka_format = 'CSV'
 
 0 rows in set. Elapsed: 0.026 sec.
 ```
