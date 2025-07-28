@@ -217,7 +217,7 @@ Ok.
 
 Попробуем подключить таблицу **bookings.flights** через табличный интеграционный движок [*PostgreSQL*](https://clickhouse.com/docs/engines/table-engines/integrations/postgresql).
 
-Для создания таблицы на стороне *ClickHouse* необходимо знать её структуру (названия и типы полей). В данном случае эту информацию довольно просто получить, применив [`DESCRIBE`](https://clickhouse.com/docs/sql-reference/statements/describe-table) к результату запроса через `postgresql`, аналогичному тому, что был сделан [выше](#табличная-функция-postgresql).
+Для создания таблицы на стороне *ClickHouse* необходимо знать её структуру (названия и типы полей). В данном случае эту информацию можно получить, применив [`DESCRIBE`](https://clickhouse.com/docs/sql-reference/statements/describe-table) к результату запроса через `postgresql`, аналогичному тому, что был сделан [выше](#табличная-функция-postgresql).
 
 ```sql
 DESCRIBE TABLE
@@ -303,8 +303,6 @@ LIMIT 10
 ```sql
 CREATE DATABASE IF NOT EXISTS hw19_pg
 ENGINE = PostgreSQL('postgres-host:5432', 'demo', 'postgres', 'postgres', 'bookings')
-
-Ok.
 
 0 rows in set. Elapsed: 0.042 sec.
 ```
