@@ -258,6 +258,8 @@ WHERE database IN ('hw17')
 
 Датасет был предварительно загружен по [ссылке](https://datasets-documentation.s3.eu-west-3.amazonaws.com/kafka/github_all_columns.ndjson) (*121M*).
 
+> Это фрагмент полного датасета, который содержит более 3 млрд. записей и работа с которым через *ClickHouse* подробно описана в статье на <https://ghe.clickhouse.tech/>
+
 ```shell
 $ wget -q --no-check-certificate https://datasets-documentation.s3.eu-west-3.amazonaws.com/kafka/github_all_columns.ndjson
 
