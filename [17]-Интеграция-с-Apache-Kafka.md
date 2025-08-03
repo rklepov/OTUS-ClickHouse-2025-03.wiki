@@ -131,7 +131,7 @@ github-outgoing
 
 ## Чтение из *Kafka*
 
-![Kafka table engine](https://clickhouse.com/docs/assets/ideal-img/kafka_01.884a9e4.1024.png)
+![Kafka table engine](https://github.com/rklepov/OTUS-ClickHouse-2025-03/blob/main/2025-06-30_Kafka/hw17/kafka_to_clickhouse.png)
 
 ### Настройка *ClickHouse* для чтения
 
