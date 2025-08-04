@@ -1,4 +1,4 @@
-![Querying Postgres from ClickHouse](https://clickhouse.com/uploads/clickhouse_postgres_options_217fcacd7b.png)
+![Querying Postgres from ClickHouse](https://github.com/rklepov/OTUS-ClickHouse-2025-03/blob/main/2025-07-07_PG/hw19/clickhouse_postgres_options.png)
 
 ## Архитектура решения
 
