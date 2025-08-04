@@ -68,7 +68,6 @@ $ docker ps
 CONTAINER ID  IMAGE                                          COMMAND     CREATED         STATUS                 PORTS                                                       NAMES
 2852b1448aac  docker.io/library/postgres:latest              postgres    12 seconds ago  Up Less than a second  0.0.0.0:15432->5432/tcp                                     hw19_postgres_1
 d59e98ae42d1  docker.io/clickhouse/clickhouse-server:latest              8 seconds ago   Up 6 seconds           0.0.0.0:18123->8123/tcp, 0.0.0.0:19000->9000/tcp, 9009/tcp  hw19_clickhouse_1
-
 ```
 
 ## PostgreSQL
